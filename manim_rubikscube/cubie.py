@@ -1,11 +1,17 @@
-from manim.mobject.types.vectorized_mobject import VGroup
 from manim.constants import *
+from manim.mobject.types.vectorized_mobject import VGroup
 from manim.utils.color import *
 from manim.utils.space_ops import z_to_vector
-from manim.mobject.geometry import Square
+
 from .cube_utils import get_faces_of_cubie
 
+try:
+    from manim import Square
+except ImportError:
+    from manim.mobject.geometry import Square
+
 import numpy as np
+
 
 class Cubie(VGroup):
     position = np.array
